@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://7okpmbwqk2mw"]
+
+[ext_resource type="Script" uid="uid://ddx0vureoivn8" path="res://NóTeste/NóTeste.cs" id="1_dq0x0"]
+
+[node name="Nó Teste" type="Node"]
+script = ExtResource("1_dq0x0")
