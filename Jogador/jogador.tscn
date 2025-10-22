@@ -293,9 +293,8 @@ radius = 5.0
 height = 22.0
 
 [node name="Jogador" type="CharacterBody2D"]
-position = Vector2(565, 289)
 script = ExtResource("1_088gh")
-Velocidade = 120.0
+Velocidade = 200.0
 metadata/_edit_group_ = true
 
 [node name="Animação do Jogador" type="AnimatedSprite2D" parent="."]

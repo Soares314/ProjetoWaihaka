@@ -3,6 +3,14 @@ using System;
 
 public partial class Jogador : CharacterBody2D
 {
+    private enum Sentido
+    {
+        direita,
+        esquerda,
+        cima,
+        baixo
+    }
+    private Sentido SentidoJogador = Sentido.baixo;
     [Export]
     private float Velocidade = 50;
     private AnimatedSprite2D AnimacaoJogador;
@@ -18,23 +26,35 @@ public partial class Jogador : CharacterBody2D
     private void AnimeJogador()
     {
 
-        if (Velocity.X > 0)
+        if (SentidoJogador == Sentido.direita)
         {
             AnimacaoJogador.FlipH = false;
-            AnimacaoJogador.Play("AndarDireita");
+            if (Velocity != Vector2.Zero)
+                AnimacaoJogador.Play("AndarDireita");
+            else
+                AnimacaoJogador.Play("ParadoDireita");
         }
-        if (Velocity.X < 0)
+        if (SentidoJogador == Sentido.esquerda)
         {
             AnimacaoJogador.FlipH = true;
-            AnimacaoJogador.Play("AndarDireita");
+            if (Velocity != Vector2.Zero)
+                AnimacaoJogador.Play("AndarDireita");
+            else
+                AnimacaoJogador.Play("ParadoDireita");
         }
-        if (Velocity.Y > 0)
+        if (SentidoJogador == Sentido.baixo)
         {
-            AnimacaoJogador.Play("AndarBaixo");
+            if (Velocity != Vector2.Zero)
+                AnimacaoJogador.Play("AndarBaixo");
+            else
+                AnimacaoJogador.Play("ParadoBaixo");
         }
-        if (Velocity.Y < 0)
+        if (SentidoJogador == Sentido.cima)
         {
-            AnimacaoJogador.Play("AndarCima");
+           if (Velocity != Vector2.Zero)
+                AnimacaoJogador.Play("AndarCima");
+            else
+                AnimacaoJogador.Play("ParadoCima");
         }
     }
 
@@ -46,28 +66,26 @@ public partial class Jogador : CharacterBody2D
         if (Input.IsActionPressed("MoverDireita"))
         {
             direcao.X += 1;
+            SentidoJogador = Sentido.direita;
         }
         if (Input.IsActionPressed("MoverEsquerda"))
         {
             direcao.X -= 1;
+            SentidoJogador = Sentido.esquerda;
         }
         if (Input.IsActionPressed("MoverCima"))
         {
             direcao.Y -= 1;
+            SentidoJogador = Sentido.cima;
         }
         if (Input.IsActionPressed("MoverBaixo"))
         {
             direcao.Y += 1;
+            SentidoJogador = Sentido.baixo;
         }
+        direcao = direcao.Normalized();
 
-        if (direcao != Vector2.Zero)
-        {
-            Velocity = direcao * Velocidade;
-        }
-        else
-        {
-            Velocity = Vector2.Zero;
-        }
+        Velocity = direcao * Velocidade;
 
         MoveAndSlide();
         AnimeJogador();

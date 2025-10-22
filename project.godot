@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Projeto_aula"
-run/main_scene="uid://covq01yq14bub"
+run/main_scene="uid://7okpmbwqk2mw"
 config/features=PackedStringArray("4.5", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
