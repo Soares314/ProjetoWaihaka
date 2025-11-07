@@ -1,11 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://7okpmbwqk2mw"]
+[gd_scene load_steps=4 format=3 uid="uid://7okpmbwqk2mw"]
 
 [ext_resource type="Script" uid="uid://ddx0vureoivn8" path="res://NóTeste/NóTeste.cs" id="1_dq0x0"]
 [ext_resource type="PackedScene" uid="uid://covq01yq14bub" path="res://Jogador/jogador.tscn" id="2_n8k6a"]
+[ext_resource type="PackedScene" uid="uid://up7th2pu60d0" path="res://Personagem/personagem.tscn" id="3_dns8l"]
 
-[node name="Controlador do Jogo" type="Node"]
+[node name="Nó Teste" type="Node"]
 process_mode = 1
 script = ExtResource("1_dq0x0")
+
+[node name="Personagem" parent="." instance=ExtResource("3_dns8l")]
+position = Vector2(288, 281)
 
 [node name="Jogador" parent="." instance=ExtResource("2_n8k6a")]
 position = Vector2(569, 401)

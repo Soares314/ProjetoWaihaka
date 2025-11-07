@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://up7th2pu60d0"]
+
+[ext_resource type="Texture2D" uid="uid://g6d3wa7sw2fm" path="res://Personagem/Player.png" id="1_arawn"]
+[ext_resource type="Script" uid="uid://ckn8q7px2igy4" path="res://Personagem/Personagem.cs" id="1_gdcj3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdcj3"]
+atlas = ExtResource("1_arawn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrkbk"]
+atlas = ExtResource("1_arawn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gcid"]
+atlas = ExtResource("1_arawn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jaw8t"]
+atlas = ExtResource("1_arawn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qo0wj"]
+atlas = ExtResource("1_arawn")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84vgd"]
+atlas = ExtResource("1_arawn")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i5fht"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdcj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrkbk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gcid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jaw8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qo0wj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84vgd")
+}],
+"loop": true,
+"name": &"Parado",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ihm0y"]
+radius = 5.0
+height = 18.0
+
+[node name="Personagem" type="CharacterBody2D"]
+script = ExtResource("1_gdcj3")
+
+[node name="Animação do Personagem" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_i5fht")
+animation = &"Parado"
+
+[node name="Colisão do Personagem" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_ihm0y")
+
+[node name="Marcador Personagem" type="Marker2D" parent="."]
